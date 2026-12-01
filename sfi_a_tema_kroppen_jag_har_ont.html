@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jag har ont – Kroppen | SFI A</title>
+<style>
+:root{--forest:#204a39;--sage:#dfe9db;--cream:#fbf8f0;--ink:#24352b;--line:#cbd9c8;--ok:#e2f1e4;--bad:#fff0e7}*{box-sizing:border-box}body{margin:0;background:#f2f3ed;color:var(--ink);font:18px/1.5 system-ui,-apple-system,'Segoe UI',sans-serif}header{background:var(--forest);color:white;padding:25px 20px}header .inner,main{max-width:900px;margin:auto}h1{font-size:clamp(28px,5vw,43px);margin:0}header p{margin:5px 0 0}main{padding:22px 15px 50px}.intro,.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:22px;margin-bottom:17px}.intro{background:var(--cream)}h2{font-size:26px;margin:0 0 12px}.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:17px}.tab{background:var(--sage);color:var(--forest);border:2px solid transparent;border-radius:12px;padding:13px 7px;font:inherit;font-weight:700;cursor:pointer}.tab[aria-selected=true]{background:var(--forest);color:white}.question{padding:17px 0;border-top:1px solid var(--line)}.question:first-of-type{border-top:0}.prompt{font-size:22px;font-weight:700;margin:0 0 13px}.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:9px}.choice{background:var(--cream);border:2px solid var(--line);border-radius:12px;padding:13px 10px;font:inherit;cursor:pointer;text-align:left}.choice:hover,.choice:focus-visible{border-color:var(--forest)}.choice.selected{border-color:var(--forest);background:var(--sage)}.feedback{font-weight:700;min-height:28px;margin-top:12px}.correct{color:#176132}.wrong{color:#9a4124}.buttons{display:flex;flex-wrap:wrap;gap:10px;margin-top:17px}button.action{background:var(--forest);color:white;border:0;border-radius:11px;padding:13px 20px;font:inherit;font-weight:700;cursor:pointer}button.secondary{background:var(--sage);color:var(--forest)}button:focus-visible{outline:3px solid #b2782b;outline-offset:3px}.story{background:var(--cream);border-left:5px solid var(--forest);padding:16px;border-radius:9px;font-size:21px}.muted{color:#536457;font-size:16px}.sentence{font-size:23px;background:var(--sage);padding:16px;border-radius:12px;margin:12px 0}.fill{font:inherit;padding:12px;border:2px solid var(--line);border-radius:9px;width:100%;max-width:380px}label{display:block;font-weight:700;margin-bottom:8px}.progress{font-size:16px;font-weight:700;margin-bottom:14px}footer{text-align:center;color:#536457;font-size:15px;margin-top:20px}@media(max-width:550px){.tabs{grid-template-columns:1fr}.intro,.panel{padding:17px}.choices{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="inner"><div style="font-size:15px;opacity:.9">Svenska med Wenche · SFI A · Teman</div><h1>Kroppen – Jag har ont</h1><p>Träna ord och enkla meningar. Läs, välj och skriv.</p></div></header>
+<main>
+<section class="intro"><h2>På vårdcentralen</h2><p>Ali är sjuk. Han pratar med en sjuksköterska.</p><div class="story"><strong>Sjuksköterskan:</strong> Hej! Var har du ont?<br><strong>Ali:</strong> Jag har ont i huvudet.<br><strong>Sjuksköterskan:</strong> Har du ont i magen också?<br><strong>Ali:</strong> Nej, inte i magen.</div><p class="muted">Läs samtalet. Gör sedan uppgifterna nedan.</p></section>
+<nav class="tabs" aria-label="Välj uppgift"><button class="tab" type="button" data-tab="0" aria-selected="true">1. Kroppsdelar</button><button class="tab" type="button" data-tab="1" aria-selected="false">2. Förstå samtalet</button><button class="tab" type="button" data-tab="2" aria-selected="false">3. Skriv meningar</button></nav>
+<section class="panel" id="work" aria-live="polite"></section>
+<div class="buttons"><button class="action secondary" type="button" id="reset">↻ Börja om – alla uppgifter</button></div>
+<footer>Svenska med Wenche · Enkel interaktiv träning för vuxna SFI-elever</footer>
+</main>
+<script>
+'use strict';
+const quiz=[
+ {title:'Kroppsdelar',hint:'Välj rätt ord.',items:[
+  {q:'Jag ser med mina …',opts:['ögon','fötter','händer'],a:0,why:'Jag ser med mina ögon.'},
+  {q:'Jag går med mina …',opts:['öron','ben','ögon'],a:1,why:'Jag går med mina ben.'},
+  {q:'Jag hör med mina …',opts:['händer','öron','fötter'],a:1,why:'Jag hör med mina öron.'},
+  {q:'Jag äter med min …',opts:['mun','rygg','fot'],a:0,why:'Jag äter med min mun.'},
+  {q:'Jag håller en penna i min …',opts:['näsa','hand','mage'],a:1,why:'Jag håller en penna i min hand.'}
+ ]},
+ {title:'Förstå samtalet',hint:'Läs samtalet ovan och välj rätt svar.',items:[
+  {q:'Var är Ali?',opts:['På vårdcentralen','På biblioteket','I affären'],a:0,why:'Ali är på vårdcentralen.'},
+  {q:'Var har Ali ont?',opts:['I foten','I huvudet','I handen'],a:1,why:'Ali har ont i huvudet.'},
+  {q:'Har Ali ont i magen?',opts:['Ja','Nej','Vi vet inte'],a:1,why:'Ali säger: Nej, inte i magen.'},
+  {q:'Vad frågar sjuksköterskan?',opts:['Var bor du?','Vad heter du?','Var har du ont?'],a:2,why:'Sjuksköterskan frågar: Var har du ont?'}
+ ]}
+];
+const writing=[
+ {q:'Skriv: Jag har ont i …',model:'Jag har ont i huvudet.',example:'huvudet'},
+ {q:'Skriv: Jag har ont i …',model:'Jag har ont i magen.',example:'magen'},
+ {q:'Skriv en mening med ordet hand.',model:'Jag har ont i handen.',example:'handen'}
+];
+let tab=0;let answers=[{},{}];let drafts=['','',''];let shown={};
+const work=document.getElementById('work');
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function render(){document.querySelectorAll('.tab').forEach((b,i)=>b.setAttribute('aria-selected',String(i===tab)));
+ if(tab<2){const set=quiz[tab];let html='<h2>'+set.title+'</h2><p>'+set.hint+'</p><p class="progress">'+Object.keys(answers[tab]).length+' av '+set.items.length+' besvarade</p>';
+ set.items.forEach((it,i)=>{const a=answers[tab][i];html+='<div class="question"><p class="prompt">'+(i+1)+'. '+escapeHTML(it.q)+'</p><div class="choices">';it.opts.forEach((opt,j)=>{html+='<button type="button" class="choice '+(a===j?'selected':'')+'" data-question="'+i+'" data-answer="'+j+'" aria-pressed="'+(a===j)+'">'+escapeHTML(opt)+'</button>';});html+='</div><div class="feedback '+(a===undefined?'':a===it.a?'correct':'wrong')+'">'+(a===undefined?'':a===it.a?'✓ Rätt! '+escapeHTML(it.why):'Försök igen!')+'</div></div>';});html+='<div class="buttons">'+(tab===0?'<button type="button" class="action" data-next="1">Nästa: Förstå samtalet →</button>':'<button type="button" class="action" data-next="2">Nästa: Skriv meningar →</button>')+'</div>';work.innerHTML=html;
+ work.querySelectorAll('[data-question]').forEach(b=>b.addEventListener('click',()=>{answers[tab][Number(b.dataset.question)]=Number(b.dataset.answer);render();}));
+ }else{let html='<h2>Skriv meningar</h2><p>Träna på att skriva om kroppen. Du kan använda exemplen som hjälp.</p>';writing.forEach((it,i)=>{html+='<div class="question"><label for="write'+i+'">'+(i+1)+'. '+escapeHTML(it.q)+'</label><input class="fill" id="write'+i+'" type="text" autocomplete="off" placeholder="Skriv här" value="'+escapeHTML(drafts[i])+'"><div class="buttons"><button type="button" class="action secondary" data-model="'+i+'">Visa exempel</button></div><div class="feedback">'+(shown[i]?escapeHTML(it.model):'')+'</div></div>';});html+='<p class="muted">Det finns flera rätta meningar. Läs gärna upp dina meningar för en kamrat eller lärare.</p>';work.innerHTML=html;work.querySelectorAll('input').forEach((inp,i)=>inp.addEventListener('input',()=>{drafts[i]=inp.value;}));work.querySelectorAll('[data-model]').forEach(b=>b.addEventListener('click',()=>{shown[Number(b.dataset.model)]=true;render();}));}
+ work.querySelectorAll('[data-next]').forEach(b=>b.addEventListener('click',()=>{tab=Number(b.dataset.next);render();work.scrollIntoView({behavior:'smooth',block:'start'});}));}
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{tab=Number(b.dataset.tab);render();}));
+document.getElementById('reset').addEventListener('click',()=>{answers=[{},{}];drafts=['','',''];shown={};tab=0;render();window.scrollTo({top:0,behavior:'smooth'});});
+render();
+</script>
+</body>
+</html>
